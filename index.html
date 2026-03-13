@@ -63,6 +63,12 @@
             border: 1px solid rgba(255, 255, 255, 0.08);
         }
 
+        .date-badge {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+        }
+
         .custom-input {
             background: rgba(255, 255, 255, 0.04);
             border: 1px solid rgba(255, 255, 255, 0.1);
@@ -75,6 +81,14 @@
             outline: none;
             background: rgba(255, 255, 255, 0.08);
         }
+
+        @keyframes pulse-soft {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(0.95); }
+        }
+        .active-dot {
+            animation: pulse-soft 2s infinite;
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased">
@@ -86,8 +100,39 @@
         </div>
     </nav>
 
-    <main class="flex-grow flex items-center pt-32 pb-20 md:pt-40">
+    <main class="flex-grow pt-32 pb-20 md:pt-40">
         <div class="max-w-7xl mx-auto px-6 md:px-12 w-full">
+            
+            <!-- BARRA DE EVENTO E PALESTRANTE (CONFORME EXEMPLO ANEXADO) -->
+            <div class="flex flex-col md:flex-row gap-8 md:items-center pb-12 border-b border-white/5 mb-16">
+                <!-- Data e Hora -->
+                <div class="flex gap-4">
+                    <div class="date-badge rounded-2xl p-4 text-center min-w-[100px] shadow-xl">
+                        <span class="block text-brand-blue font-bold text-3xl leading-none">24</span>
+                        <span class="block text-slate-400 text-xs uppercase font-bold tracking-widest mt-1">MAR</span>
+                    </div>
+                    <div class="date-badge rounded-2xl p-4 text-center min-w-[100px] shadow-xl">
+                        <span class="block text-white font-bold text-3xl leading-none">10h</span>
+                        <span class="block text-slate-400 text-xs uppercase font-bold tracking-widest mt-1">BRT</span>
+                    </div>
+                </div>
+
+                <!-- Divisor Vertical (Desktop) -->
+                <div class="hidden md:block w-px h-16 bg-white/10 mx-4"></div>
+
+                <!-- Info Palestrante -->
+                <div class="flex items-center gap-5">
+                    <div class="relative w-16 h-16 shrink-0">
+                        <img src="https://i.imgur.com/tf6YjW5.png" class="w-full h-full rounded-full object-cover border-2 border-brand-blue/30 shadow-lg" alt="João Santos">
+                        <div class="absolute bottom-0 right-0 w-4 h-4 bg-brand-green rounded-full border-2 border-black active-dot" title="Confirmado"></div>
+                    </div>
+                    <div>
+                        <p class="text-[10px] text-brand-pink uppercase font-black tracking-[0.2em] mb-0.5">Palestrante</p>
+                        <h4 class="text-white text-xl font-bold leading-tight">João Santos</h4>
+                        <p class="text-slate-400 text-sm font-medium">CE Xertica.ai</p>
+                    </div>
+                </div>
+            </div>
             
             <div class="flex flex-col lg:flex-row gap-16 lg:gap-24 items-center">
                 
